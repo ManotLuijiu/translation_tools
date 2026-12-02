@@ -1,6 +1,9 @@
 import frappe
 import json
 
+from translation_tools.api.github_sync import _get_default_branch
+
+
 def setup_github_sync_defaults():
     """Set up GitHub Sync Settings with default values for erpnext-thai-translation repository"""
     
@@ -16,7 +19,7 @@ def setup_github_sync_defaults():
         settings.enabled = 1
         settings.auto_sync_enabled = 1
         settings.repository_url = "https://github.com/ManotLuijiu/erpnext-thai-translation.git"
-        settings.branch = "version-15"
+        settings.branch = _get_default_branch()
         settings.sync_frequency = "daily"
         settings.target_language = "th"
         settings.conflict_resolution_strategy = "github_wins"
@@ -59,15 +62,15 @@ def setup_github_sync_defaults():
         settings.save(ignore_permissions=True)
         frappe.db.commit()
         
-        print(f"✅ GitHub Sync Settings configured successfully")
-        print(f"📋 Repository: https://github.com/ManotLuijiu/erpnext-thai-translation.git")
-        print(f"🔄 Auto-sync enabled: Daily frequency")
+        print("✅ GitHub Sync Settings configured successfully")
+        print(f"📋 Repository: {settings.repository_url}")
+        print("🔄 Auto-sync enabled: Daily frequency")
         print(f"📱 Configured for {len(installed_apps)} apps: {', '.join(installed_apps)}")
-        
+
         return {
             "success": True,
             "message": f"GitHub Sync configured for {len(installed_apps)} apps",
-            "repository": "https://github.com/ManotLuijiu/erpnext-thai-translation.git",
+            "repository": settings.repository_url,
             "configured_apps": list(app_settings.keys())
         }
         

@@ -22,6 +22,8 @@
   "license": "ISC",
   "dependencies": {
     "@tanstack/react-query": "4.29.19",
+    "@ui-sdk/core": "^0.1.0-beta.16",
+    "@ui-sdk/react": "^0.1.0-beta.16",
     "buffer": "^6.0.3",
     "chart.js": "^4.5.0",
     "frappe-ui": "^0.1.134",
